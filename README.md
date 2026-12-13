@@ -1,4 +1,4 @@
-# Typst SFU
+# Typst SFU [![Typst](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FNishekuro%2Ftypst-sfu%2Fdev%2Fflake.nix&search=github%3Atypst%2Ftypst%2Fv(%5B0-9A-Za-z.-%5D%2B)&replace=%241&logo=typst&label=Typst&color=239dad&cacheSeconds=3600)](https://github.com/typst/typst/releases)
 
 <p align="center">
   <img src="assets/titlepage.png" width="45%" alt="Титульный лист">
@@ -6,8 +6,6 @@
 </p>
 
 Шаблон для оформления документов Сибирского Федерального Университета на Typst.
-
-[![Typst](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FNishekuro%2Ftypst-sfu%2Fdev%2Fflake.nix&search=github%3Atypst%2Ftypst%2Fv(%5B0-9A-Za-z.-%5D%2B)&replace=%241&logo=typst&label=Typst&color=239dad&cacheSeconds=3600)](https://github.com/typst/typst/releases)
 
 Соответствует [СТУ 7.5-07-2021](https://sfu.ru/ru/about/documents/370f0624-9d43-438f-9b5d-d93187e6d2b0) «Общие требования к построению, изложению и оформлению документов учебной деятельности».
 
