@@ -1,12 +1,20 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    typst.url = "github:typst/typst/v0.14.2";
+    typst = {
+      url = "github:typst/typst/v0.15.1";
+      flake = false;
+    };
+    typst-flake = {
+      url = "github:typst/typst-flake";
+      inputs.typst.follows = "typst";
+    };
   };
 
   outputs = {
     self,
     nixpkgs,
+    typst-flake,
     typst,
   }: let
     system = "x86_64-linux";
@@ -25,7 +33,7 @@
 
     asm =
       pkgs.runCommand "typst-sfu" {
-        nativeBuildInputs = [typst.packages.${system}.default];
+        nativeBuildInputs = [typst-flake.packages.${system}.default];
       } ''
         mkdir -p $out/
         cp ${src}/lib.typ       $out/lib.typ
@@ -47,9 +55,5 @@
         '';
       tarXz = {};
     };
-
-    # devShells.${system}.default =
-    #   pkgs.mkShell {
-    #   };
   };
 }
