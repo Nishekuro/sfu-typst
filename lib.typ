@@ -8,14 +8,17 @@
   )
 
   set text(font: ("Liberation Serif", "Times New Roman", "Libertinus Serif"))
-  
+
   set page(
     binding: left,
     supplement: [стр. ],
     numbering: "1",
     margin: (
       // далее читы на вместимость :)
-      top: 1.5cm, bottom: 1.5cm, left: 2.5cm,right: 1cm,
+      top: 1.5cm,
+      bottom: 1.5cm,
+      left: 2.5cm,
+      right: 1cm,
     ),
   )
 
@@ -51,12 +54,19 @@
 
   // TODO: независимые размеры номера и тела
   show math.equation: set text(
-  font: ("STIX Two Math", "TeX Gyre Termes Math", "New Computer Modern Math"),
-  size: 12pt,
+    font: ("STIX Two Math", "TeX Gyre Termes Math", "New Computer Modern Math"),
+    size: 12pt,
   )
   show math.equation.where(block: true): line_width.with(left_inset: 1.25cm)
   show math.equation.where(block: true): it => align(it, left)
   set math.equation(numbering: "(1)", supplement: none)
+  show ref.where(form: "normal"): it => {
+    if it.element != none and it.element.func() == math.equation {
+      link(it.target)[(#it)]
+    } else {
+      it
+    }
+  }
 
   show figure: line_width
 
@@ -92,11 +102,10 @@
   show enum: set block(inset: (left: 1.25cm))
 
   show raw: set text(font: (
-    "JetBrains Mono NL", 
-    "JetBrainsMonoNL Nerd Font Mono", 
-    "DejaVu Sans Mono"
+    "JetBrains Mono NL",
+    "JetBrainsMonoNL Nerd Font Mono",
+    "DejaVu Sans Mono",
   ))
-
 
   show figure.where(kind: raw): set block(breakable: true)
   show raw.where(block: true): set text(size: 10pt)
@@ -114,3 +123,11 @@
 }
 
 #import "titlepage.typ": *
+
+#show: template
+
+$
+  x+2
+$<eq:1>
+
+#lorem(3) Привет @eq:1[уравнение]

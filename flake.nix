@@ -1,11 +1,13 @@
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    typst.url = "github:typst/typst/v0.14.2";
   };
 
   outputs = {
     self,
     nixpkgs,
+    typst,
   }: let
     system = "x86_64-linux";
     pkgs = import nixpkgs {inherit system;};
@@ -21,15 +23,18 @@
       ];
     };
 
-    asm = pkgs.runCommand "typst-sfu" {} ''
-      mkdir -p $out/
-      cp ${src}/lib.typ       $out/lib.typ
-      cp ${src}/titlepage.typ $out/titlepage.typ
-      cp ${src}/README.md     $out/README.md
-      cp ${src}/SKILL.md      $out/SKILL.md
-      cp ${src}/LICENSE       $out/LICENSE
-      cp -r ${src}/assets     $out/assets
-    '';
+    asm =
+      pkgs.runCommand "typst-sfu" {
+        nativeBuildInputs = [typst.packages.${system}.default];
+      } ''
+        mkdir -p $out/
+        cp ${src}/lib.typ       $out/lib.typ
+        cp ${src}/titlepage.typ $out/titlepage.typ
+        cp ${src}/README.md     $out/README.md
+        cp ${src}/SKILL.md      $out/SKILL.md
+        cp ${src}/LICENSE       $out/LICENSE
+        cp -r ${src}/assets     $out/assets
+      '';
   in {
     packages.${system} = {
       default = asm;
@@ -43,8 +48,8 @@
       tarXz = {};
     };
 
-    devShells.${system}.default =
-      pkgs.mkShell {
-      };
+    # devShells.${system}.default =
+    #   pkgs.mkShell {
+    #   };
   };
 }
